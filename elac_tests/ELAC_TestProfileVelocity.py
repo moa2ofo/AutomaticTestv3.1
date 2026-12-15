@@ -60,11 +60,13 @@ def run_velocity_test(elac, par1, par2, stop_file=None):
         elac.sdo.download(0x6060, 0, (3).to_bytes(1, 'little'))                    # MF: modes of operation
         elac.sdo.download(0x6083, 0, (80000).to_bytes(4, 'little'))                # MF: Profile acc
         elac.sdo.download(0x6084, 0, (80000).to_bytes(4, 'little'))                # MF: Profile dec
+        elac.sdo.download(0x60C5, 0, (80000).to_bytes(4, 'little'))                # UINT32 Max Acceleration
+        elac.sdo.download(0x60C6, 0, (80000).to_bytes(4, 'little'))                # UINT32 Max Deceleration
         elac.sdo.download(0x606D, 0, (5000).to_bytes(2, 'little'))                 # MF: Vel window
         elac.sdo.download(0x606E, 0, (100).to_bytes(2, 'little'))                  # MF: Vel window time
         elac.sdo.download(0x606F, 0, (5000).to_bytes(2, 'little'))                 # MF: Vel threshold
         elac.sdo.download(0x6070, 0, (100).to_bytes(2, 'little'))                  # MF: Vel threshold time
-        # elac.sdo.download(0x607F, 0, (100000).to_bytes(4, 'little'))             # Max profile velocity
+        elac.sdo.download(0x607F, 0, (100000).to_bytes(4, 'little'))               # Max profile velocity
 
         elac.sdo.download(0x60FF, 0, (0).to_bytes(4, 'little', signed=True))       # Target Velocity
         elac.sdo.download(0x6073, 0, (2000).to_bytes(2, 'little'))                 # Max Current
