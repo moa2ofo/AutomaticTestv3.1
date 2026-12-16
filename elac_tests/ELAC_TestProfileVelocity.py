@@ -107,7 +107,7 @@ def run_velocity_test(elac, par1, par2, stop_file=None):
             t0 = time.time()
             local_sample_index = 0
 
-            while (time.time() - t0) < par2:
+            while True:
                 if _should_stop(stop_file):
                     print("[INFO] Stop cooperativo ricevuto: esco dal ciclo.")
                     break
@@ -115,23 +115,22 @@ def run_velocity_test(elac, par1, par2, stop_file=None):
                 elapsed = time.time() - t0
 
                 # Live readings
-                torque = elac.sdo[0x6077].raw      # Actual torque
-                current = elac.sdo[0x6078].raw     # Actual current
-                vel_act = elac.sdo[0x606C].raw     # Actual speed
-                pos_act = elac.sdo[0x6064].raw     # Actual position
+                torque = elac.sdo[0x6077].raw
+                current = elac.sdo[0x6078].raw
+                vel_act = elac.sdo[0x606C].raw
+                pos_act = elac.sdo[0x6064].raw
 
-                # Live print
-                print(
-                    f"\rTarget:{target_vel:>7}  "
-                    f"Tq:{torque:>6}  "
-                    f"I:{current:>6}  "
-                    f"Vel:{vel_act:>8}  "
-                    f"Pos:{pos_act:>10}",
-                    end="",
-                    flush=True
-                )
+                if local_sample_index % 20 == 0:
+                    print(
+                        f"[LIVE] Sample={local_sample_index} "
+                        f"Target={target_vel} "
+                        f"Torque={torque} "
+                        f"Current={current} "
+                        f"Velocity={vel_act} "
+                        f"Position={pos_act}",
+                        flush=True
+                    )
 
-                # Save sample (FIX: aggiunto local_sample_index)
                 rows.append([
                     global_sample_index,
                     local_sample_index,
@@ -145,7 +144,9 @@ def run_velocity_test(elac, par1, par2, stop_file=None):
 
                 global_sample_index += 1
                 local_sample_index += 1
+
                 time.sleep(sample_dt)
+
 
             print()
 
